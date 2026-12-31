@@ -1,0 +1,18 @@
+{
+  "name": "word-auction-cat",
+  "version": "2.1.0",
+  "private": true,
+  "description": "单词拍卖行 · 猫咪英语词汇闯关游戏",
+  "license": "GPL-3.0-only",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "build": "node build.cjs",
+    "web": "node build.cjs --web",
+    "pages": "node build.cjs --web && python3 delivery/site.py",
+    "android": "node build.cjs --web && python3 android/build.py",
+    "source": "python3 source.py",
+    "release": "node build.cjs --release && python3 delivery/site.py && python3 android/build.py"
+  },
+  "devDependencies": {"esbuild":"0.28.2"}
+}

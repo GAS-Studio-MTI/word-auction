@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#382e88">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="单词拍卖行">
+<title>单词拍卖行 · 免费开源版</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shop.css">
+<link rel="stylesheet" href="kitty.css">
+<link rel="stylesheet" href="mascot.css">
+<link rel="stylesheet" href="reactions.css">
+<link rel="stylesheet" href="atmosphere.css">
+<link rel="stylesheet" href="journey.css">
+<link rel="stylesheet" href="study.css">
+<link rel="stylesheet" href="backup.css">
+</head>
+<body>
+<div id="venue" aria-hidden="true"></div>
+<div id="lights" aria-hidden="true"></div>
+<main id="root">
+  <div class="unpack" role="status">
+    <i class="sprite sticker s9" aria-hidden="true"></i>
+    <strong>单词拍卖行</strong>
+    <span>正在打开词书和录音…</span>
+    <progress id="unpack-progress" aria-label="载入离线读音" max="100" value="0"></progress>
+    <small>一直停在这里？请退出附件预览。iPhone 用户可先存到「文件」，再导入支持 JavaScript 的本地网页应用。</small>
+  </div>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<dialog id="panel" aria-labelledby="panelHeading"><div class="panel-top"><h2 id="panelHeading"></h2><button class="round" data-act="close" aria-label="关闭"></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<!-- audio-pack -->
+<script src="license.js"></script>
+<script src="sound.js"></script>
+<script src="books.js"></script>
+<script src="library.js"></script>
+<script src="engine.js"></script>
+<script src="campaign.js"></script>
+<script src="levels.js"></script>
+<script src="badges.js"></script>
+<script src="icons.js"></script>
+<script src="effects.js"></script>
+<script src="cats.js"></script>
+<script src="mascot.js"></script>
+<script src="signs.js"></script>
+<script src="shop.js"></script>
+<script src="atmosphere.js"></script>
+<script src="journal.js"></script>
+<script src="backup.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

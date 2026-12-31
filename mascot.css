@@ -1,0 +1,139 @@
+/* The starter uses full illustrations. Other costumes animate the portrait,
+   paws, prop, mallet and tail independently. */
+.cat-portrait{pointer-events:none}
+.study-host{display:block;width:100%;height:100%;object-fit:contain}
+.hero .cast:not(:has(.mascot)),.auctioneer .cast{filter:drop-shadow(0 1.2px 0 #fff1bc) drop-shadow(0 3px 2px #38144854)}
+.mascot .mc-head,.mascot .mc-paw,.shop-cat>.cat-portrait{filter:drop-shadow(0 1.8px 1px #47163733)}
+.about-game .open-hero>i{transform:none;flex:0 0 54px;height:62px;box-shadow:none;background:none;border:0}
+.hero .cast:has(> .mascot){background:none;overflow:visible}
+.cast>.mascot{display:block;position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:none;stroke-width:0;pointer-events:none;overflow:visible}
+.mascot .mc-smile,.mc-burst{display:none}
+.cheer .mc-eye{display:none}
+.cheer .mc-smile,.cheer .mc-burst{display:block}
+.mc-pose{transform-origin:120px 264px}
+.mc-head{transform-origin:120px 174px}
+.mc-left{transform-origin:71px 197px;transform:rotate(var(--l))}
+.mc-right{transform-origin:169px 197px;transform:rotate(var(--r))}
+.mc-tail{transform-origin:53px 254px}
+.mc-ear{transform-origin:60px 78px}
+.mc-foot-a,.mc-foot-b,.mc-hands,.mc-open,.mc-item{transform-box:fill-box;transform-origin:center}
+.mc-back{transform-origin:120px 134px}
+.mc-collar{transform-origin:120px 197px}
+.mc-needle,.mc-airplane{transform-origin:0 0}
+html.still .mascot *{animation:none!important}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.still) .mascot .mc-open{animation:mc-blink 4.4s ease infinite}
+  .mc-ear{animation:mc-twitch calc(var(--tempo)*1.48) ease-in-out infinite}
+  .mc-tail{animation:mc-tail calc(var(--tempo)*.72) ease-in-out infinite}
+  .mc-left{animation:mc-lift var(--tempo) ease-in-out infinite}
+  .mc-right{animation:mc-mallet var(--tempo) ease-in-out infinite}
+  .mc-head{animation:mc-look var(--tempo) ease-in-out infinite}
+  .mc-collar{animation:mc-sway var(--tempo) ease-in-out infinite}
+  .mc-hands{animation:mc-wind 6s linear infinite}
+  .mc-pose{animation:mc-bob var(--tempo) ease-in-out infinite}
+  .mc-flutter .mc-back,.mc-buzz .mc-back,.mc-aim .mc-back{animation:mc-flutter .8s ease-in-out infinite alternate}
+  .mc-buzz .mc-back{animation-duration:.14s}
+  .mc-freeze .mc-item,.mc-shine .mc-item,.mc-flare .mc-item{animation:mc-sway 1.9s ease-in-out infinite}
+  .mc-rise .mc-item,.mc-orbit .mc-item,.mc-launch .mc-item,.mc-conjure .mc-item{animation:mc-float 1.8s ease-in-out infinite alternate}
+  .cheer .mc-left{animation:mc-wave .88s ease-in-out both}
+  .cheer .mc-right{animation:mc-strike .9s ease-in-out both}
+  .cheer .mc-burst{animation:mc-scatter .72s var(--wait) ease-out both}
+  .cheer .mc-head{animation:mc-nod .86s ease-in-out}
+  .cheer .mc-foot-a{animation:mc-kick .47s ease-in-out 2}
+  .cheer .mc-foot-b{animation:mc-kick .47s .22s ease-in-out 2 reverse}
+  .cheer .mc-pose{animation:mc-hop .8s ease-in-out}
+  .cheer :is(.mc-slash,.mc-draw,.mc-sweep) .mc-left{animation:mc-slash .83s ease-in-out}
+  .cheer .mc-draw .mc-pose{animation:mc-lunge .78s ease-in-out}
+  .cheer .mc-sweep .mc-head{animation:mc-tilt .79s ease-in-out}
+  .cheer .mc-conjure .mc-item{animation:mc-spiral .9s ease-in-out}
+  .cheer :is(.mc-bow,.mc-curtsy,.mc-sip) .mc-pose{animation:mc-bow .98s ease-in-out}
+  .cheer .mc-curtsy .mc-head{animation:mc-tilt .78s ease-in-out}
+  .cheer .mc-sip .mc-left{animation:mc-sip .92s ease-in-out}
+  .cheer :is(.mc-toss,.mc-flip,.mc-post) .mc-item{animation:mc-toss .89s ease-in-out}
+  .cheer .mc-flip .mc-item{animation-name:mc-flip}
+  .cheer .mc-post .mc-item{animation-name:mc-send}
+  .cheer .mc-wave .mc-item{animation:mc-wind .92s ease-in-out}
+  .cheer .mc-inspect .mc-left{animation:mc-magnify .92s ease-in-out}
+  .cheer .mc-inspect .mc-item{animation:mc-grow .92s ease-in-out}
+  .cheer .mc-buzz .mc-pose{animation:mc-wiggle .3s 3}
+  .cheer .mc-fly .mc-item{animation:mc-send .89s ease-in-out}
+  .cheer .mc-fly .mc-pose{animation:mc-soar .88s ease-in-out}
+  .cheer .mc-hop .mc-pose{animation:mc-hop .44s ease-in-out 2}
+  .cheer .mc-sing .mc-head{animation:mc-tilt .34s ease-in-out 3}
+  .cheer .mc-sing .mc-left{animation:mc-sip .94s ease-in-out}
+  .cheer .mc-splash .mc-item{animation:mc-tilt .39s 2}
+  .cheer .mc-paint .mc-left{animation:mc-slash .47s 2}
+  .cheer .mc-flutter .mc-pose{animation:mc-soar .97s ease-in-out}
+  .cheer .mc-fan .mc-item{animation:mc-fan .41s 2}
+  .cheer .mc-bubble .mc-item{animation:mc-wiggle .24s 4}
+  .cheer .mc-sprout .mc-item{animation:mc-grow .91s ease-in-out}
+  .cheer .mc-launch .mc-item{animation:mc-rocket .91s ease-in-out}
+  .cheer .mc-aim .mc-item{animation:mc-pulse .46s ease 2}
+  .cheer .mc-dance .mc-pose{animation:mc-tilt .47s 2}
+  .cheer .mc-dance .mc-item{animation:mc-wind .87s}
+  .cheer .mc-swim .mc-pose{animation:mc-bob .5s ease-in-out 2}
+  .cheer .mc-swim .mc-tail{animation:mc-tail .28s 3}
+  .cheer .mc-hex .mc-item{animation:mc-spiral .91s reverse}
+  .cheer .mc-bloom .mc-item{animation:mc-bloom .9s ease-in-out}
+  .cheer .mc-wind .mc-hands{animation:mc-wind .4s 2 reverse}
+  .cheer .mc-bless .mc-pose{animation:mc-bow .92s ease-in-out}
+  .cheer .mc-bless .mc-item{animation:mc-pulse .49s ease 2}
+  .cheer .mc-rise .mc-item{animation:mc-moon .87s ease-in-out}
+  .cheer .mc-flare .mc-item{animation:mc-fire .4s 2}
+  .cheer .mc-freeze .mc-item{animation:mc-wind .82s reverse}
+  .cheer .mc-summon .mc-item{animation:mc-toss .46s ease-in-out 2}
+  .cheer .mc-orbit .mc-item{animation:mc-orbit .94s ease-in-out}
+  .cheer .mc-shine .mc-item{animation:mc-spiral .85s ease-in-out}
+  .cheer .mc-shine .mc-back{animation:mc-pulse .87s ease-in-out}
+  .cheer .mc-write .mc-item{animation:mc-pencil .46s 2 ease-in-out}
+  .cheer .mc-navigate .mc-needle{animation:mc-find .92s ease-in-out}
+  .cheer .mc-navigate .mc-head{animation:mc-tilt .95s ease-in-out}
+  .cheer .mc-recite .mc-pose{animation:mc-bow .88s ease-in-out}
+  .cheer .mc-recite .mc-item{animation:mc-read .92s ease-in-out}
+  .cheer .mc-observe .mc-left{animation:mc-eye-level .92s ease-in-out}
+  .cheer .mc-observe .mc-head{animation:mc-tilt .9s ease-in-out}
+  .cheer .mc-travel .mc-airplane{animation:mc-wind .91s cubic-bezier(.55,0,.35,1)}
+  .cheer .mc-travel .mc-pose{animation:mc-soar .9s ease-in-out}
+}
+@keyframes mc-pencil{28%{transform:translate(-7px,2px) rotate(-14deg)}64%{transform:translate(8px,-7px) rotate(15deg)}}
+@keyframes mc-find{0%{transform:rotate(0)}53%{transform:rotate(398deg)}78%{transform:rotate(345deg)}100%{transform:rotate(360deg)}}
+@keyframes mc-read{27%,62%{transform:translateY(-14px) scale(1.25) rotate(7deg)}47%{transform:translateY(-9px) scale(1.21)}}
+@keyframes mc-eye-level{34%,70%{transform:translate(14px,2px) rotate(20deg)}52%{transform:translate(14px,2px) rotate(15deg)}}
+@keyframes mc-bob{40%{transform:translateY(-4px) rotate(1deg)}74%{transform:rotate(-1deg)}}
+@keyframes mc-twitch{0%,61%,71%,100%{transform:rotate(0)}64%,68%{transform:rotate(-7deg)}66%{transform:rotate(2deg)}}
+@keyframes mc-tail{0%,100%{transform:rotate(-5deg)}45%{transform:rotate(10deg)}70%{transform:rotate(2deg)}}
+@keyframes mc-blink{0%,49%,54%,100%{transform:scaleY(1)}51%,52%{transform:scaleY(.1)}}
+@keyframes mc-lift{0%,100%{transform:rotate(var(--l))}48%{transform:rotate(calc(var(--l) + 5deg))}}
+@keyframes mc-mallet{0%,100%{transform:rotate(var(--r))}63%{transform:rotate(calc(var(--r) - 6deg))}}
+@keyframes mc-look{36%{transform:rotate(calc(var(--look)*.58))}70%{transform:rotate(-.6deg)}}
+@keyframes mc-sway{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg)}65%{transform:rotate(4deg)}}
+@keyframes mc-float{to{transform:translateY(-6px) rotate(7deg)}}
+@keyframes mc-flutter{to{transform:scale(1.08,.91)}}
+@keyframes mc-wave{0%,100%{transform:rotate(var(--l))}32%,70%{transform:rotate(var(--lift))}50%{transform:rotate(calc(var(--l) - 6deg))}}
+@keyframes mc-strike{0%,100%{transform:rotate(var(--r))}21%{transform:rotate(-12deg)}43%,76%{transform:rotate(var(--strike))}56%{transform:rotate(-5deg)}}
+@keyframes mc-scatter{0%{transform:scale(.2);opacity:0}27%{transform:scale(1.3);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(40deg) scale(.65);opacity:0}}
+@keyframes mc-nod{22%,68%{transform:translateY(5px) rotate(var(--look))}44%{transform:translateY(-3px)}}
+@keyframes mc-kick{47%{transform:translateY(-4px) rotate(-13deg)}}
+@keyframes mc-hop{22%{transform:scale(1.03,.96)}47%{transform:translateY(-17px) scale(.99,1.02)}69%{transform:translateY(2px) scale(1.02,.96)}}
+@keyframes mc-slash{22%{transform:rotate(-13deg)}44%,65%{transform:rotate(var(--lift))}75%{transform:rotate(12deg)}}
+@keyframes mc-lunge{45%{transform:translate(-14px,2px) rotate(-7deg)}}
+@keyframes mc-tilt{28%{transform:rotate(6deg)}65%{transform:rotate(-6deg)}}
+@keyframes mc-spiral{47%{transform:rotate(180deg) scale(1.29)}to{transform:rotate(360deg)}}
+@keyframes mc-bow{45%,60%{transform:scale(1.03,.92) rotate(4deg)}}
+@keyframes mc-sip{40%,68%{transform:translate(25px,4px) rotate(9deg)}}
+@keyframes mc-toss{42%{transform:translateY(-34px) rotate(15deg)}76%{transform:translateY(4px)}}
+@keyframes mc-flip{47%{transform:translateY(-43px) rotate(198deg)}to{transform:rotate(360deg)}}
+@keyframes mc-send{35%{transform:translate(-19px,-21px) rotate(-15deg)}65%{transform:translate(2px,-37px) rotate(17deg)}}
+@keyframes mc-wind{to{transform:rotate(360deg)}}
+@keyframes mc-magnify{38%,67%{transform:translate(16px,-6px) rotate(7deg)}}
+@keyframes mc-grow{45%,63%{transform:scale(1.43)}}
+@keyframes mc-wiggle{26%{transform:translateX(-4px) rotate(-3deg)}71%{transform:translateX(4px) rotate(3deg)}}
+@keyframes mc-soar{52%{transform:translateY(-14px) rotate(-4deg)}}
+@keyframes mc-fan{25%{transform:rotate(26deg)}66%{transform:rotate(-24deg)}}
+@keyframes mc-rocket{27%{transform:translateY(6px)}63%{transform:translateY(-49px)}}
+@keyframes mc-pulse{45%{transform:scale(1.2)}}
+@keyframes mc-bloom{21%{transform:scale(.83)}54%{transform:scale(1.3) rotate(9deg)}}
+@keyframes mc-moon{46%{transform:translate(0,-21px) rotate(30deg) scale(1.23)}}
+@keyframes mc-fire{46%{transform:translateY(-5px) scale(.96,1.32)}}
+@keyframes mc-orbit{0%,100%{transform:translate(0,0)}25%{transform:translate(-13px,-13px)}50%{transform:translate(0,-26px)}75%{transform:translate(13px,-13px)}}
+

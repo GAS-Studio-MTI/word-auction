@@ -1,0 +1,69 @@
+<style>
+  #startup{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;overflow:auto;display:flex;text-align:center;align-items:center;justify-content:center;
+    color:#643328;background:radial-gradient(ellipse at 50% 41%,#ffe9be,#ffd4be 55%,#ffbbad);font:16px/1.6 system-ui,sans-serif}
+  #startup>section{box-sizing:border-box;background:#fff8e9;width:86%;max-width:338px;margin:auto;padding:0 21px 24px;border:3px solid #ffe9cc;border-radius:29px;
+    box-shadow:0 6px 0 #e49677,0 15px 36px #8f3d2921}
+  #startup svg{display:block;margin:-37px auto 2px}
+  #startup h1{color:#9c4325;font:bold 25px/1.5 system-ui,sans-serif;letter-spacing:2px;margin:0}
+  #startup p{margin:9px auto;font-size:15px;line-height:1.65}
+  #startup small{display:block;margin:15px 0 0;font-size:14px}
+  #startup button{min-height:46px;min-width:120px;font:bold 16px system-ui,sans-serif;color:#733426;background:#ffd468;
+    border-radius:30px;border:2px solid #f7a93c;box-shadow:0 3px #e78f47;margin:6px 0;padding:10px 24px}
+  #startup [hidden]{display:none}
+  #startup .dots i{display:inline-block;background:#ff9957;width:10px;height:10px;margin:0 4px;border-radius:50%;animation:hop 1s ease-in-out infinite}
+  #startup .dots i+i{animation-delay:.14s}#startup .dots i+i+i{animation-delay:.28s}
+  @keyframes hop{0%,65%,100%{transform:translateY(0)}32%{transform:translateY(-6px);background:#ffc347}}
+  @media(prefers-reduced-motion:reduce){#startup .dots i{animation:none}}
+</style>
+<div id="startup">
+  <section>
+    <svg width="104" height="90" viewBox="0 0 104 90" aria-hidden="true">
+      <g stroke="#793e30" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <path fill="#ffb263" d="M14 38Q9 -8 23 6L39 20Q51 16 66 20L82 6Q94 -5 90 38C118 102 -12 102 14 38Z"/>
+        <path fill="#ffe8bb" stroke="none" d="M13 61Q18 47 34 53Q51 58 70 53Q86 48 91 61Q85 78 52 79Q19 78 13 61Z"/>
+        <path stroke="#eb8242" stroke-width="5" d="M43 23l2 6m7-7v9m10-8-2 6"/>
+        <path fill="none" d="M27 48q5-8 10 0m30 0q5-8 10 0M46 59q4 4 6-1q2 5 6 1M51 54h2"/>
+        <path stroke="#fa866d" stroke-width="5" d="M23 56h6m46 0h6"/>
+        <rect x="21" y="69" width="19" height="16" rx="8" fill="#fff2d2"/><rect x="65" y="69" width="19" height="16" rx="8" fill="#fff2d2"/>
+      </g>
+    </svg>
+    <h1>单词拍卖行</h1>
+    <noscript>请在浏览器设置中开启 JavaScript 后重新打开。</noscript>
+    <div id="startup-js" hidden>
+      <p id="startup-note" role="status">免费开源版 · 正在打开大厅…</p>
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div id="startup-help" hidden>
+        <button type="button" id="startup-retry">重新加载</button>
+        <small id="startup-wx" hidden>微信里仍打不开？点右上角「···」，选择「在浏览器打开」。</small>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+(function () {
+  var shell=document.getElementById('startup'), note=document.getElementById('startup-note');
+  var help=document.getElementById('startup-help'), retry=document.getElementById('startup-retry');
+  var dots=shell.querySelector('.dots'), file=document.createElement('script');
+  document.getElementById('startup-js').hidden=false;
+  document.getElementById('startup-wx').hidden=!/MicroMessenger/i.test(navigator.userAgent);
+  var timer=setTimeout(function(){
+    note.textContent='网络有点慢，可以再等一会儿，或换个网络重新加载。';
+    help.hidden=false;
+  },10000);
+  function fail(message){
+    clearTimeout(timer);
+    note.textContent=message;
+    dots.hidden=true;
+    help.hidden=false;
+  }
+  retry.onclick=function(){location.reload();};
+  file.onerror=function(){fail('下载中断，请检查网络后重试。');};
+  file.onload=function(){
+    clearTimeout(timer);
+    if (!window.AuctionReady) return fail('游戏启动失败，请重试或换用新版浏览器。');
+    shell.parentNode.removeChild(shell);
+  };
+  file.src='@@GAME@@';
+  document.head.appendChild(file);
+})();
+</script>

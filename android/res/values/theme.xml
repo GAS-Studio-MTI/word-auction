@@ -1,0 +1,9 @@
+<resources>
+    <style name="AuctionTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#382E88</item>
+        <item name="android:statusBarColor">#382E88</item>
+        <item name="android:navigationBarColor">#261C60</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

@@ -1,0 +1,96 @@
+/* Illustration overlays stay inside the scenery. No effects are attached to
+   controls, and no frame handlers run while the auction clock is active. */
+.venue-preview i{position:relative}
+.venue-preview .sign{position:relative;z-index:1}
+.ambience{position:absolute;inset:0;overflow:hidden;pointer-events:none;container-type:size;contain:strict}
+.ambience>span{
+ position:absolute;display:block;left:var(--x);top:var(--y);translate:-50% -50%;
+ width:calc(var(--w) * .86cqmin + var(--w) * .31cqw);
+ animation:var(--anim) var(--duration,4s) var(--delay) var(--easing,ease-in-out) infinite var(--direction,alternate)
+}
+.ambience svg{display:block;width:100%;height:auto;fill:none;stroke:none;stroke-width:1}
+:is(.play,.result) #venue .ambience{opacity:.52}
+.ambience .amb-beam{
+ --anim:amb-light;--duration:7s;--tilt:20deg;translate:-50% 0;
+ height:67%;transform-origin:50% 0;transform:rotate(18deg);
+ clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);
+ background:linear-gradient(to bottom,#fffad538,#fff9d000 95%)
+}
+.amb-beam.right{scale:-1 1;--duration:9s}
+.amb-room-5 .amb-beam{transform:rotate(-22deg);--tilt:-25deg;background:linear-gradient(to bottom,#ffbd4b59,transparent)}
+.amb-drop{--anim:amb-sway;--duration:5s;transform-origin:50% -25cqh}
+.amb-drop::before{
+ content:"";position:absolute;left:50%;width:max(1.4px,.19cqmin);height:37cqh;bottom:95%;
+ background:linear-gradient(90deg,#ffd981,#fff6bf 40%,#e8a85c);border-radius:10px
+}
+.amb-drop::after{
+ content:"";position:absolute;left:50%;bottom:116%;translate:-45% 50%;width:18%;aspect-ratio:1;border-radius:50%;
+ background:#fffad4;box-shadow:0 0 1cqmin #ffda84
+}
+.amb-drop svg{position:relative}
+.amb-glint{
+ --anim:amb-spark;aspect-ratio:.8;opacity:.86;background:#fff1a7;
+ clip-path:polygon(50% 0,60% 32%,68% 40%,100% 50%,68% 60%,60% 68%,50% 100%,40% 68%,32% 60%,0 50%,32% 40%,40% 32%)
+}
+.amb-room-2 .amb-glint{background:#beffdf}
+.amb-room-3 .amb-glint{background:#fff3f4}
+.amb-room-4 .amb-glint{background:#9ff7ff}
+.amb-lamp,.amb-halo{--anim:amb-glow;--duration:2.9s;aspect-ratio:1;background:radial-gradient(#fff8a388,#ffaf4740 27%,transparent 70%)}
+.amb-room-2 .amb-lamp{background:radial-gradient(#fffaaf99,#fbce5d44 24%,transparent 70%)}
+.amb-halo{--duration:6s;background:radial-gradient(#ffc9ff00 17%,#ff87da37 31%,transparent 67%)}
+.amb-petal{
+ --anim:amb-petal;--duration:12s;transform:rotate(28deg);opacity:.8;
+ --direction:normal;--easing:linear
+}
+.amb-petal:nth-child(odd){--duration:10s;transform:rotate(120deg);scale:-1 1}
+.amb-balloon{--anim:amb-float;--duration:6s;transform:rotate(7deg)}
+.amb-saucer{--anim:amb-orbit;--duration:7s;transform:rotate(-12deg)}
+.amb-cloud{opacity:.68;--anim:amb-cloud;--duration:13s}
+.amb-cloud.right{scale:-1 1;--duration:10s}
+.amb-meteor{
+ --anim:amb-streak;--duration:8.8s;height:max(1px,.37cqmin);border-radius:100%;
+ background:linear-gradient(90deg,#fffffb,#92f2ffa8 18%,transparent);
+ transform:rotate(-31deg);opacity:.58;--direction:normal
+}
+.amb-meteor::before{
+ content:"";position:absolute;width:max(2px,.8cqmin);aspect-ratio:1;top:50%;translate:0 -50%;
+ border-radius:50%;background:white;box-shadow:0 0 1cqmin .25cqmin #72e3ff
+}
+@keyframes amb-light{from{opacity:.45;transform:rotate(calc(var(--tilt) - 9deg))}to{opacity:1;transform:rotate(var(--tilt))}}
+@keyframes amb-sway{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
+@keyframes amb-spark{0%,18%{opacity:.18;transform:scale(.45)}72%,100%{opacity:.98;transform:scale(1.08)}}
+@keyframes amb-glow{from{opacity:.4;transform:scale(.9)}to{opacity:1;transform:scale(1.12)}}
+@keyframes amb-petal{
+ 0%{opacity:0;transform:translate(-1cqw,-44cqh) rotate(0)}
+ 22%{opacity:.85;transform:translate(4cqw,-24cqh) rotate(95deg)}
+ 50%{transform:translate(-2cqw,0) rotate(210deg) scaleY(.45)}
+ 78%{opacity:.78;transform:translate(3cqw,24cqh) rotate(298deg)}
+ 100%{opacity:0;transform:translate(-1cqw,44cqh) rotate(430deg)}
+}
+@keyframes amb-float{from{transform:translate(-4cqw,2cqh) rotate(-5deg)}to{transform:translate(2cqw,-1cqh) rotate(9deg)}}
+@keyframes amb-cloud{from{transform:translateX(-3cqw)}to{transform:translateX(5cqw)}}
+@keyframes amb-orbit{from{transform:translate(-6cqw,1cqh) rotate(6deg)}to{transform:translate(5cqw,-4cqh) rotate(-15deg)}}
+@keyframes amb-streak{
+ 0%,66%{opacity:0;transform:translate(6cqw,-4cqh) rotate(-31deg) scaleX(.12)}
+ 72%{opacity:.94}
+ 84%,100%{opacity:0;transform:translate(-13cqw,11cqh) rotate(-31deg)}
+}
+@media(max-aspect-ratio:11/10){
+ #venue .ambience>span{left:var(--px);top:var(--py);width:calc(var(--w) * 1.56cqw)}
+ #venue .ambience .amb-wide{display:none}
+ #venue .amb-saucer,#venue .amb-balloon{width:11cqw}
+}
+/* The royal painting uses a different center crop on narrow screens. */
+@media(max-aspect-ratio:1/1){
+ #venue .amb-room-5{inset-inline:-21.5%}
+}
+@media(max-width:620px){
+ #venue .amb-room-5{inset-inline:-17.5%}
+}
+@media(max-width:620px),(max-aspect-ratio:1/1){
+ #venue .amb-room-5 .amb-petal,#venue .amb-room-5 .amb-glint{width:calc(var(--w) * 1.1cqw)}
+}
+html.still .ambience>span{animation:none!important}
+@media(prefers-reduced-motion:reduce){
+ .ambience>span,#lights:before,#lights:after{animation:none!important}
+}
