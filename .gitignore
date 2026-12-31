@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.DS_Store
+.env*
+*.p12
+*.jks
+*.pass
+*.keystore
+*.pem
+*.key
+__pycache__/
+.wrangler/
+*.log
+*.apk
+*.zip
+*.xlsx
